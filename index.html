@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Syed Lukman | Software Engineer</title>
+<meta name="description" content="Syed Lukman, software engineer in Munich. Backend services, API integrations, cloud automation and AI agents.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23238636'/><path d='M9 10l6 6-6 6M17 22h7' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#0d1117; --panel:#161b22; --raised:#21262d; --line:#30363d;
+  --text:#e6edf3; --muted:#9198a1; --blue:#58a6ff; --blue-bg:#122a4a;
+  --green:#3fb950; --green-solid:#1f7a33; --red:#ff7b72; --purple:#d2a8ff; --string:#a5d6ff;
+  --mono:"JetBrains Mono","Cascadia Code","SF Mono",Menlo,Consolas,monospace;
+  --sans:Inter,-apple-system,"Segoe UI Variable Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --bar:36px; --tabs:38px; --status:26px;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--bar) + var(--tabs) + 24px)}
+body{background:var(--bg);color:var(--text);font:16px/1.6 var(--sans);padding-bottom:var(--status)}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:4px}
+ul,ol{list-style:none;padding:0}
+svg{fill:currentColor;flex:none}
+.mono{font-family:var(--mono);font-size:13px}
+.muted{color:var(--muted)}
+.skip{position:fixed;left:8px;top:-60px;z-index:20;background:var(--green-solid);color:#fff;padding:8px 14px;border-radius:6px}
+.skip:focus{top:8px}
+
+/* Editor window */
+.titlebar{position:sticky;top:0;z-index:10;height:var(--bar);display:flex;align-items:center;justify-content:space-between;padding:0 16px;background:var(--panel);border-bottom:1px solid var(--line);font:12px var(--mono);color:var(--muted)}
+.dots{display:flex;gap:8px}
+.dots i{width:12px;height:12px;border-radius:50%;background:#ff5f57}
+.dots i:nth-child(2){background:#febc2e}
+.dots i:nth-child(3){background:#28c840}
+.window{display:grid;grid-template-columns:240px minmax(0,1fr)}
+.explorer{position:sticky;top:var(--bar);height:calc(100vh - var(--bar) - var(--status));overflow:auto;background:var(--panel);border-right:1px solid var(--line);padding:14px 0;font:13px var(--mono)}
+.explorer p{padding:0 16px 10px;font-size:11px;color:var(--muted)}
+.explorer a{display:block;padding:5px 16px 5px 28px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.explorer li li a{padding-left:44px}
+.explorer a:hover{background:var(--raised);color:var(--text);text-decoration:none}
+.explorer a.active{background:var(--blue-bg);color:var(--text)}
+.tabs{position:sticky;top:var(--bar);z-index:9;height:var(--tabs);display:flex;overflow-x:auto;scrollbar-width:none;background:var(--panel);border-bottom:1px solid var(--line);font:13px var(--mono)}
+.tabs a{display:flex;align-items:center;padding:0 18px;color:var(--muted);border-right:1px solid var(--line);border-top:2px solid transparent;white-space:nowrap}
+.tabs a:hover{color:var(--text);text-decoration:none}
+.tabs a.active{background:var(--bg);color:var(--text);border-top-color:var(--green)}
+main{max-width:1040px;margin:0 auto;padding:44px 32px 72px}
+section+section{margin-top:88px}
+.file{display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:28px}
+.file h2{font:600 17px var(--mono)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.card>header{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:11px 20px;background:var(--raised);border-bottom:1px solid var(--line);font:13px var(--mono)}
+
+/* README */
+.hero{display:grid;grid-template-columns:250px minmax(0,1fr);gap:40px;align-items:start}
+.photo{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:50%;border:1px solid var(--line)}
+.who h2{margin-top:18px;font-size:24px;line-height:1.3}
+.who>p{margin:12px 0 18px;color:var(--muted)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:8px 16px;border:1px solid var(--line);border-radius:7px;background:var(--raised);color:var(--text);font-size:14px;font-weight:600}
+.btn:hover{border-color:var(--muted);text-decoration:none}
+.btn.go{background:var(--green-solid);border-color:var(--green-solid);color:#fff;margin-bottom:10px}
+.btn.go:hover{background:#23863a}
+.facts{margin-top:20px;font-size:14px;color:var(--muted);display:grid;gap:6px}
+.social{display:flex;gap:10px;margin-top:20px}
+.social a{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--text)}
+.social a:hover{border-color:var(--muted)}
+.readme{padding:36px 36px 32px}
+.readme h1{font-size:clamp(38px,5.6vw,60px);line-height:1.08;letter-spacing:-.03em;margin-bottom:22px;text-wrap:balance}
+.readme .lead{font-size:19px;max-width:56ch;color:#c9d1d9}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 32px;font:12px var(--mono)}
+.badges li{display:flex;border-radius:4px;overflow:hidden}
+.badges span,.badges b{padding:4px 9px}
+.badges span{background:var(--line)}
+.badges b{background:var(--green-solid);color:#fff}
+.numbers{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;border-top:1px solid var(--line);padding-top:24px}
+.numbers dt{font-size:13px;line-height:1.4;color:var(--muted)}
+.numbers dd{font:600 28px/1.3 var(--mono);color:var(--green)}
+.numbers div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
+.numbers+p{margin-top:14px}
+
+/* Commit graph: experience and education */
+.log>li{position:relative;padding:0 0 40px 34px}
+.log>li:last-child{padding-bottom:0}
+.log>li::before{content:"";position:absolute;left:0;top:7px;width:13px;height:13px;border-radius:50%;border:2px solid var(--green);background:var(--bg);z-index:1}
+.log>li:not(:last-child)::after{content:"";position:absolute;left:6px;top:20px;bottom:-7px;width:1px;background:var(--line)}
+.log h3{font-size:21px;line-height:1.35}
+.log ul{margin-top:12px;display:grid;gap:8px;max-width:74ch;color:#c9d1d9}
+.log ul li{position:relative;padding-left:20px}
+.log ul li::before{content:"+";position:absolute;left:0;font-family:var(--mono);color:var(--green)}
+.ref{margin-left:8px;padding:2px 8px;border-radius:20px;background:var(--blue-bg);color:var(--blue);font:12px var(--mono);white-space:nowrap}
+
+/* stack.json */
+.json{padding:22px 24px;font:14px/1.9 var(--mono)}
+.json dl{padding-left:22px}
+.json dl div{padding-left:22px;text-indent:-22px}
+.json dt,.json dd{display:inline}
+.json dt{color:var(--blue)}
+.json dd{color:var(--string)}
+
+/* projects */
+.projects{display:grid;gap:28px}
+.repo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;padding:26px}
+.repo h3{font-size:25px;line-height:1.25;letter-spacing:-.01em}
+.repo .desc{margin:14px 0;color:#c9d1d9}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.tags li{padding:2px 10px;border-radius:20px;background:var(--blue-bg);color:var(--blue);font:12px/1.7 var(--mono)}
+.checks{display:grid;gap:7px;margin-bottom:22px;font-size:15px}
+.checks li{padding-left:26px;position:relative}
+.checks li::before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:700}
+.repo .btn{display:inline-flex}
+.visual{display:grid;gap:12px;align-content:start}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:16px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font:12px var(--mono)}
+.flow li{display:flex;align-items:center;gap:8px}
+.flow li:not(:last-child)::after{content:"→";color:var(--muted)}
+.flow span{padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--raised)}
+pre{padding:16px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font:12.5px/1.65 var(--mono);overflow-x:auto}
+pre .k{color:var(--red)} pre .f{color:var(--purple)} pre .s{color:var(--string)} pre .c{color:var(--muted)}
+
+/* contact and terminal */
+.scripts{display:grid;gap:10px}
+.scripts a{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;padding:14px 20px;background:var(--panel);border:1px solid var(--line);border-radius:8px;color:var(--text);font:14px var(--mono)}
+.scripts a:hover{border-color:var(--blue);text-decoration:none}
+.scripts a::before{content:"$";color:var(--red)}
+.terminal{margin-top:40px;padding:20px 24px;font:13px/2 var(--mono);color:var(--muted)}
+.terminal b{color:var(--blue);font-weight:400}
+.terminal kbd{font:inherit;color:var(--text)}
+.cursor{display:inline-block;width:8px;height:16px;background:var(--green);vertical-align:middle;animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.status{position:fixed;inset:auto 0 0;z-index:10;height:var(--status);display:flex;justify-content:space-between;align-items:center;gap:16px;padding:0 14px;background:var(--green-solid);color:#fff;font:12px var(--mono);white-space:nowrap;overflow:hidden}
+
+@media (max-width:1100px){.hero{grid-template-columns:200px minmax(0,1fr);gap:28px}.numbers{grid-template-columns:1fr 1fr}}
+@media (max-width:900px){
+  .window{grid-template-columns:minmax(0,1fr)}
+  .explorer{display:none}
+  .repo{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:640px){
+  main{padding:28px 16px 56px}
+  section+section{margin-top:64px}
+  .hero{grid-template-columns:minmax(0,1fr)}
+  .photo{width:170px}
+  .readme{padding:26px 20px}
+  .repo{padding:20px}
+  .file>span,.status span:last-child{display:none}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cursor{animation:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="gh" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></symbol>
+  <symbol id="li" viewBox="0 0 16 16"><path d="M1.5 5.5h2.8V14H1.5zM2.9 1.4a1.6 1.6 0 1 1 0 3.2 1.6 1.6 0 0 1 0-3.2zM6.1 5.5h2.7v1.2c.4-.7 1.3-1.4 2.7-1.4 2.8 0 3.3 1.8 3.3 4.2V14H12V9.9c0-1 0-2.2-1.4-2.2S9 8.800 9 9.800V14H6.100z"/></symbol>
+  <symbol id="mail" viewBox="0 0 16 16"><path d="M1 3h14v1.300L8 8.800 1 4.300zm0 3v7h14V6l-7 4.500z"/></symbol>
+</svg>
+<a class="skip" href="#readme">Skip to content</a>
+
+<div class="titlebar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>syed-lukman / portfolio</span></div>
+
+<div class="window">
+  <nav class="explorer" aria-label="File explorer">
+    <p>SYED-LUKMAN</p>
+    <ul>
+      <li><a href="#readme">README.md</a></li>
+      <li><a href="#experience">experience.log</a></li>
+      <li><a href="#stack">stack.json</a></li>
+      <li><a href="#projects">projects/</a>
+        <ul>
+          <li><a href="#rag-agent">rag-agent</a></li>
+          <li><a href="#testsuite-pro">testsuite-pro</a></li>
+          <li><a href="#aws-cost">aws-cost</a></li>
+          <li><a href="#diabetes-mlops">diabetes-mlops</a></li>
+        </ul>
+      </li>
+      <li><a href="#education">education.md</a></li>
+      <li><a href="#contact">contact.sh</a></li>
+    </ul>
+  </nav>
+
+  <div>
+    <nav class="tabs" aria-label="Sections">
+      <a href="#readme">README.md</a>
+      <a href="#experience">experience.log</a>
+      <a href="#stack">stack.json</a>
+      <a href="#projects">projects/</a>
+      <a href="#education">education.md</a>
+      <a href="#contact">contact.sh</a>
+    </nav>
+
+    <main>
+      <section id="readme" class="hero">
+        <div class="who">
+          <img class="photo" src="1793099457358.png" width="800" height="800" alt="Portrait of Syed Lukman">
+          <h2>Syed Lukman</h2>
+          <span class="mono muted">Syedlukhman</span>
+          <p>Backend services, integrations and AI agents, from first commit to production.</p>
+          <a class="btn go" href="#projects">View projects</a>
+          <a class="btn" href="Syed_Lukman_CV.pdf" download>Download CV</a>
+          <ul class="facts">
+            <li>Munich, Germany</li>
+            <li>Authorised to work in Germany, no visa sponsorship required</li>
+          </ul>
+          <div class="social">
+            <a href="https://github.com/Syedlukhman" aria-label="GitHub"><svg width="20" height="20"><use href="#gh"/></svg></a>
+            <a href="https://www.linkedin.com/in/syed-lukhman" aria-label="LinkedIn"><svg width="20" height="20"><use href="#li"/></svg></a>
+            <a href="mailto:sdlukhman@gmail.com" aria-label="Email"><svg width="20" height="20"><use href="#mail"/></svg></a>
+          </div>
+        </div>
+
+        <div class="card">
+          <header><span>README.md</span></header>
+          <div class="readme">
+            <h1>Hi, I’m Syed Lukman</h1>
+            <p class="lead">I’m a software engineer who connects systems: microservices, data pipelines and third-party APIs, mostly in TypeScript, Node.js and Python on AWS. When production breaks, I trace it to the root cause.</p>
+            <ul class="badges">
+              <li><span>status</span><b>working at Aampere</b></li>
+              <li><span>experience</span><b>3+ years</b></li>
+              <li><span>languages</span><b>typescript · python</b></li>
+              <li><span>cloud</span><b>aws</b></li>
+            </ul>
+            <dl class="numbers">
+              <div><dt>less manual maintenance</dt><dd>40%</dd></div>
+              <div><dt>fewer system errors</dt><dd>30%</dd></div>
+              <div><dt>better query performance</dt><dd>17%</dd></div>
+              <div><dt>higher sales from new platforms</dt><dd>12%</dd></div>
+            </dl>
+            <p class="mono muted">// results from my work at Huemn.com</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="experience">
+        <div class="file"><h2>experience.log</h2><span class="mono muted">git log --graph</span></div>
+        <ol class="log">
+          <li>
+            <h3>Full Stack Engineering Intern, Aampere <span class="ref">HEAD</span></h3>
+            <p class="mono muted">Oct 2026 – Present · Munich, Germany</p>
+            <ul>
+              <li>Built an AI agent that reads Notion tickets, pulls context from PostHog, reproduces the error and opens a merge request for small fixes. For bigger issues it adds its findings to the ticket.</li>
+              <li>Integrated a third-party delivery-tracking API, so dealers see vehicle delivery status in real time.</li>
+              <li>Moved carVertical files to company-owned S3 storage, keeping them available past the provider’s 30-day limit.</li>
+              <li>Added multilingual support to a dealer platform that was English only.</li>
+              <li>Ship full-stack features in TypeScript, React, Next.js, NestJS and PostgreSQL, with unit tests and peer review.</li>
+            </ul>
+          </li>
+          <li>
+            <h3>Backend Engineer, Huemn.com</h3>
+            <p class="mono muted">Sep 2022 – Aug 2023 · Hyderabad, India</p>
+            <ul>
+              <li>Led architecture and development of vendors.huemn.com and hustle.huemn.com, which increased sales by 12%.</li>
+              <li>Built backend services with Node.js, Express, GraphQL and MongoDB, improving query performance by 17% and reducing system errors by 30%.</li>
+              <li>Automated monitoring and schema workflows with cron jobs, cutting manual maintenance by 40%.</li>
+              <li>Led code reviews and mentored junior developers.</li>
+            </ul>
+          </li>
+          <li>
+            <h3>Front End Developer, Exuber Solutions</h3>
+            <p class="mono muted">Jul 2021 – Aug 2022 · Bangalore, India</p>
+            <ul>
+              <li>Built client-facing web modules in TypeScript and Angular on top of REST endpoints.</li>
+              <li>Added modular code structures and automated tests, improving release stability.</li>
+              <li>Fixed and extended the Java and Spring MVC services behind the front end when needed.</li>
+            </ul>
+          </li>
+        </ol>
+      </section>
+
+      <section id="stack">
+        <div class="file"><h2>stack.json</h2><span class="mono muted">JSON</span></div>
+        <div class="card json">
+          <span aria-hidden="true">{</span>
+          <dl>
+            <div><dt>"backend"</dt>: <dd>TypeScript, Node.js, NestJS, Python, FastAPI, Java, Spring MVC, REST, GraphQL</dd></div>
+            <div><dt>"messaging"</dt>: <dd>BullMQ, AWS SQS, webhooks</dd></div>
+            <div><dt>"databases"</dt>: <dd>PostgreSQL, MySQL, MongoDB, Redis, MikroORM</dd></div>
+            <div><dt>"cloud"</dt>: <dd>AWS (Lambda, S3, EC2, IAM), Docker, GitHub Actions, Linux</dd></div>
+            <div><dt>"frontend"</dt>: <dd>React, Next.js, Angular, JavaScript</dd></div>
+            <div><dt>"ai"</dt>: <dd>LangGraph, LangChain, FAISS, Claude Code, Cursor, Copilot</dd></div>
+          </dl>
+          <span aria-hidden="true">}</span>
+        </div>
+      </section>
+
+      <section id="projects">
+        <div class="file"><h2>projects/</h2><span class="mono muted">4 public repositories</span></div>
+        <div class="projects">
+
+          <article class="card" id="rag-agent">
+            <header><span>Syedlukhman / <b>rag-langgraph</b></span><span class="muted">Python</span></header>
+            <div class="repo">
+              <div>
+                <h3>RAG Agent with LangGraph</h3>
+                <ul class="tags"><li>LangGraph</li><li>Groq</li><li>Gemini embeddings</li><li>FAISS</li><li>Streamlit</li></ul>
+                <p class="desc">A chat agent that answers from your own documents. The model decides when to search or calculate, and loops until it has an answer.</p>
+                <ul class="checks">
+                  <li>Semantic search over a local FAISS index</li>
+                  <li>Tool calling for search and arithmetic</li>
+                  <li>Sidebar trace of every tool call</li>
+                </ul>
+                <a class="btn" href="https://github.com/Syedlukhman/Rag-Retrieval-Augmented-Generation-RAG-LangGraph" aria-label="RAG Agent on GitHub"><svg width="16" height="16" aria-hidden="true"><use href="#gh"/></svg>View on GitHub</a>
+              </div>
+              <div class="visual">
+                <ol class="flow" aria-label="How it works"><li><span>Prompt</span></li><li><span>LLM</span></li><li><span>Tools (loop)</span></li><li><span>Answer</span></li></ol>
+<pre tabindex="0" aria-label="Code from agent.py"><span class="c"># agent.py</span>
+<span class="k">def</span> <span class="f">should_continue</span>(state):
+    last = state[<span class="s">"messages"</span>][-1]
+    <span class="k">if</span> last.tool_calls:
+        <span class="k">return</span> <span class="s">"tool_node"</span>
+    <span class="k">return</span> END</pre>
+              </div>
+            </div>
+          </article>
+
+          <article class="card" id="testsuite-pro">
+            <header><span>Syedlukhman / <b>Test-management-API</b></span><span class="muted">JavaScript</span></header>
+            <div class="repo">
+              <div>
+                <h3>TestSuite Pro</h3>
+                <ul class="tags"><li>React</li><li>Node.js</li><li>Express</li><li>MongoDB</li><li>JWT</li><li>Docker</li></ul>
+                <p class="desc">A language testing platform. Admins create and assign tests, learners take them at levels A1 to B2 and follow their progress.</p>
+                <ul class="checks">
+                  <li>JWT login with admin and user roles</li>
+                  <li>Request validation with Joi</li>
+                  <li>Dashboards for scores and test history</li>
+                </ul>
+                <a class="btn" href="https://github.com/Syedlukhman/Test-management-API" aria-label="TestSuite Pro on GitHub"><svg width="16" height="16" aria-hidden="true"><use href="#gh"/></svg>View on GitHub</a>
+              </div>
+              <div class="visual">
+                <ol class="flow" aria-label="How it works"><li><span>React</span></li><li><span>Express API</span></li><li><span>JWT + Joi</span></li><li><span>MongoDB</span></li></ol>
+<pre tabindex="0" aria-label="Code from router.js"><span class="c">// router.js</span>
+router.<span class="f">post</span>(
+  <span class="s">'/createTest'</span>,
+  decodeJwt,
+  validateCreateTest,
+  createTest
+);</pre>
+              </div>
+            </div>
+          </article>
+
+          <article class="card" id="aws-cost">
+            <header><span>Syedlukhman / <b>AWS-Lambda-Cost-Optimization</b></span><span class="muted">Python</span></header>
+            <div class="repo">
+              <div>
+                <h3>AWS Stale Resource Detection</h3>
+                <ul class="tags"><li>AWS Lambda</li><li>Boto3</li><li>EC2</li><li>EBS</li></ul>
+                <p class="desc">A Lambda function that finds EBS snapshots nobody uses any more and deletes them, so they stop adding to the storage bill.</p>
+                <ul class="checks">
+                  <li>Checks each snapshot’s source volume</li>
+                  <li>Handles volumes that were already deleted</li>
+                  <li>Logs every deletion with its reason</li>
+                </ul>
+                <a class="btn" href="https://github.com/Syedlukhman/AWS-Lambda-Cost-Optimization" aria-label="AWS Stale Resource Detection on GitHub"><svg width="16" height="16" aria-hidden="true"><use href="#gh"/></svg>View on GitHub</a>
+              </div>
+              <div class="visual">
+                <ol class="flow" aria-label="How it works"><li><span>Lambda</span></li><li><span>List snapshots</span></li><li><span>Check volume</span></li><li><span>Delete stale</span></li></ol>
+<pre tabindex="0" aria-label="Code from the Lambda function"><span class="c"># lambda_handler</span>
+volume = ec2.<span class="f">describe_volumes</span>(
+    VolumeIds=[volume_id])
+<span class="k">if not</span> volume[<span class="s">'Volumes'</span>][0][<span class="s">'Attachments'</span>]:
+    ec2.<span class="f">delete_snapshot</span>(
+        SnapshotId=snapshot_id)</pre>
+              </div>
+            </div>
+          </article>
+
+          <article class="card" id="diabetes-mlops">
+            <header><span>Syedlukhman / <b>MLops-diabetes-predicting-model</b></span><span class="muted">Python</span></header>
+            <div class="repo">
+              <div>
+                <h3>Diabetes Prediction API</h3>
+                <ul class="tags"><li>scikit-learn</li><li>FastAPI</li><li>Pydantic</li><li>Docker</li></ul>
+                <p class="desc">A machine learning model taken from training to a running service: a random forest trained on the Pima Indians dataset, served over HTTP.</p>
+                <ul class="checks">
+                  <li>Prediction from five health metrics</li>
+                  <li>Typed request validation with Pydantic</li>
+                  <li>Published as a Docker image</li>
+                </ul>
+                <a class="btn" href="https://github.com/Syedlukhman/MLops-diabetes-predicting-model" aria-label="Diabetes Prediction API on GitHub"><svg width="16" height="16" aria-hidden="true"><use href="#gh"/></svg>View on GitHub</a>
+              </div>
+              <div class="visual">
+                <ol class="flow" aria-label="How it works"><li><span>Dataset</span></li><li><span>Random forest</span></li><li><span>FastAPI</span></li><li><span>Docker</span></li></ol>
+<pre tabindex="0" aria-label="Example request to the predict endpoint"><span class="c"># POST /predict</span>
+{
+  <span class="s">"Pregnancies"</span>: 2,
+  <span class="s">"Glucose"</span>: 130,
+  <span class="s">"BloodPressure"</span>: 70,
+  <span class="s">"BMI"</span>: 28.5,
+  <span class="s">"Age"</span>: 45
+}</pre>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="education">
+        <div class="file"><h2>education.md</h2><span class="mono muted">git log --graph</span></div>
+        <ol class="log">
+          <li>
+            <h3>Master in Computer Science Engineering</h3>
+            <p class="mono muted">IU International University of Applied Sciences, Berlin · Apr 2024 – Mar 2026</p>
+          </li>
+          <li>
+            <h3>B.E. Electronics &amp; Communication Engineering</h3>
+            <p class="mono muted">MIT, Mysore, India</p>
+          </li>
+          <li>
+            <h3>Languages</h3>
+            <p class="mono muted">English C1 · German B1 (in progress) · Hindi C2 · Urdu C2 · Kannada C2</p>
+          </li>
+        </ol>
+      </section>
+
+      <section id="contact">
+        <div class="file"><h2>contact.sh</h2><span class="mono muted">bash</span></div>
+        <div class="scripts">
+          <a href="mailto:sdlukhman@gmail.com">./email.sh <span class="muted">sdlukhman@gmail.com</span></a>
+          <a href="https://www.linkedin.com/in/syed-lukhman">./linkedin.sh <span class="muted">in/syed-lukhman</span></a>
+          <a href="https://github.com/Syedlukhman">./github.sh <span class="muted">Syedlukhman</span></a>
+        </div>
+        <div class="card terminal" aria-hidden="true">
+          <b>syed@portfolio:~$</b> <kbd>whoami</kbd><br>
+          syed-lukman<br>
+          <b>syed@portfolio:~$</b> <kbd>echo $STATUS</kbd><br>
+          Currently working at Aampere, Munich<br>
+          <b>syed@portfolio:~$</b> <span class="cursor"></span>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<footer class="status"><span>main</span><span>TypeScript &nbsp; Python &nbsp; AWS &nbsp; UTF-8</span></footer>
+
+<script>
+// Highlight the open "file" in the tabs and explorer while scrolling.
+const links = [...document.querySelectorAll('.explorer a, .tabs a')];
+const tabs = document.querySelector('.tabs');
+let current;
+function spy(){
+  const atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
+  const sections = [...document.querySelectorAll('main section')];
+  const id = (atEnd ? sections.at(-1) : sections.findLast(s => s.getBoundingClientRect().top < 160) || sections[0]).id;
+  if (id === current) return;
+  current = id;
+  for (const a of links) {
+    const on = a.hash === '#' + id;
+    a.classList.toggle('active', on);
+    on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current');
+    if (on && a.parentNode === tabs) tabs.scrollLeft = a.offsetLeft - 40;
+  }
+}
+addEventListener('scroll', spy, {passive:true});
+spy();
+</script>
+</body>
+</html>

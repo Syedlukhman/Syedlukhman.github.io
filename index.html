@@ -35,15 +35,38 @@ svg{fill:currentColor;flex:none}
 .dots i{width:12px;height:12px;border-radius:50%;background:#ff5f57}
 .dots i:nth-child(2){background:#febc2e}
 .dots i:nth-child(3){background:#28c840}
-.window{display:grid;grid-template-columns:240px minmax(0,1fr)}
-.explorer{position:sticky;top:var(--bar);height:calc(100vh - var(--bar) - var(--status));overflow:auto;background:var(--panel);border-right:1px solid var(--line);padding:14px 0;font:13px var(--mono)}
-.explorer p{padding:0 16px 10px;font-size:11px;color:var(--muted)}
-.explorer a{display:block;padding:5px 16px 5px 28px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.explorer li li a{padding-left:44px}
-.explorer a:hover{background:var(--raised);color:var(--text);text-decoration:none}
-.explorer a.active{background:var(--blue-bg);color:var(--text)}
+.window{display:grid;grid-template-columns:52px 264px minmax(0,1fr)}
+.window.closed{grid-template-columns:52px minmax(0,1fr)}
+.window.closed .explorer{display:none}
+.i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.blue{color:var(--blue)} .red{color:var(--red)}
+.activity,.explorer{position:sticky;top:var(--bar);height:calc(100vh - var(--bar) - var(--status));background:var(--panel);border-right:1px solid var(--line)}
+.activity{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 0}
+.activity a,.activity button{display:grid;place-items:center;width:40px;height:40px;padding:0;border:0;border-radius:6px;background:none;color:var(--muted);cursor:pointer}
+.activity a:hover,.activity button:hover{color:var(--text)}
+.activity [aria-expanded=true]{background:var(--blue-bg);color:var(--blue)}
+.activity .i{width:23px;height:23px;stroke-width:1.6}
+.activity a:last-child{margin-top:auto}
+.explorer{display:flex;flex-direction:column;font:13px var(--mono);color:var(--muted)}
+.explorer>p{padding:13px 16px 9px;font-size:11px;letter-spacing:.04em}
+.tree{flex:1;min-height:120px;overflow:auto}
+.explorer summary{display:flex;align-items:center;gap:7px;height:28px;padding-left:10px;cursor:pointer;list-style:none;white-space:nowrap}
+.explorer summary::-webkit-details-marker{display:none}
+.chev{width:14px;height:14px}
+details:not([open])>summary>.chev{transform:rotate(-90deg)}
+.explorer a{display:flex;align-items:center;gap:8px;height:28px;padding:0 12px 0 41px;color:inherit;white-space:nowrap}
+.explorer a span{overflow:hidden;text-overflow:ellipsis}
+.explorer li summary{padding-left:20px}
+.explorer li li a{padding-left:62px}
+.explorer li ul{background:linear-gradient(var(--line),var(--line)) 27px 0/1px 100% no-repeat}
+.explorer :is(a,summary):hover{background:var(--raised);color:var(--text);text-decoration:none}
+.explorer .active{background:var(--blue-bg);color:var(--text)}
+.explorer :focus-visible{outline-offset:-2px}
+.timeline{border-top:1px solid var(--line);padding-bottom:8px}
+.timeline a{padding-left:12px}
+.timeline time{margin-left:auto;font-size:12px}
 .tabs{position:sticky;top:var(--bar);z-index:9;height:var(--tabs);display:flex;overflow-x:auto;scrollbar-width:none;background:var(--panel);border-bottom:1px solid var(--line);font:13px var(--mono)}
-.tabs a{display:flex;align-items:center;padding:0 18px;color:var(--muted);border-right:1px solid var(--line);border-top:2px solid transparent;white-space:nowrap}
+.tabs a{display:flex;align-items:center;gap:8px;padding:0 18px;color:var(--muted);border-right:1px solid var(--line);border-top:2px solid transparent;white-space:nowrap}
 .tabs a:hover{color:var(--text);text-decoration:none}
 .tabs a.active{background:var(--bg);color:var(--text);border-top-color:var(--green)}
 main{max-width:1040px;margin:0 auto;padding:44px 32px 72px}
@@ -132,8 +155,8 @@ pre .k{color:var(--red)} pre .f{color:var(--purple)} pre .s{color:var(--string)}
 
 @media (max-width:1100px){.hero{grid-template-columns:200px minmax(0,1fr);gap:28px}.numbers{grid-template-columns:1fr 1fr}}
 @media (max-width:900px){
-  .window{grid-template-columns:minmax(0,1fr)}
-  .explorer{display:none}
+  .window,.window.closed{grid-template-columns:minmax(0,1fr)}
+  .activity,.explorer{display:none}
   .repo{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:640px){
@@ -153,39 +176,71 @@ pre .k{color:var(--red)} pre .f{color:var(--purple)} pre .s{color:var(--string)}
   <symbol id="gh" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></symbol>
   <symbol id="li" viewBox="0 0 16 16"><path d="M1.5 5.5h2.8V14H1.5zM2.9 1.4a1.6 1.6 0 1 1 0 3.2 1.6 1.6 0 0 1 0-3.2zM6.1 5.5h2.7v1.2c.4-.7 1.3-1.4 2.7-1.4 2.8 0 3.3 1.8 3.3 4.2V14H12V9.9c0-1 0-2.2-1.4-2.2S9 8.800 9 9.800V14H6.100z"/></symbol>
   <symbol id="mail" viewBox="0 0 16 16"><path d="M1 3h14v1.300L8 8.800 1 4.300zm0 3v7h14V6l-7 4.500z"/></symbol>
+  <symbol id="files" viewBox="0 0 24 24"><path d="M8 3h8l4 4v10H8z"/><path d="M15.500 3v4.500H20M8 7H4v14h11v-4"/></symbol>
+  <symbol id="branch" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.200"/><circle cx="6" cy="19" r="2.200"/><circle cx="18" cy="8" r="2.200"/><path d="M6 7.200v9.600M18 10.200c0 4-6 3.300-10.500 7"/></symbol>
+  <symbol id="ext" viewBox="0 0 24 24"><path d="M4 5h7v7H4zM4 12h7v7H4zM11 12h7v7h-7zM14.500 3h6v6h-6z"/></symbol>
+  <symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.500 20.500a7.500 7.500 0 0 1 15 0"/></symbol>
+  <symbol id="doc" viewBox="0 0 24 24"><path d="M5 2.500h9l5 5v14H5zM14 2.500v5h5M8.500 12.500h7M8.500 16.500h7"/></symbol>
+  <symbol id="json" viewBox="0 0 24 24"><path d="M9 3.500c-3 0-3 1-3 4s0 4-2.500 4.500C6 12.500 6 13.500 6 16.500s0 4 3 4M15 3.500c3 0 3 1 3 4s0 4 2.500 4.500C18 12.500 18 13.500 18 16.500s0 4-3 4"/></symbol>
+  <symbol id="folder" viewBox="0 0 24 24"><path d="M3 19V5h6l2 3h8v3M3 19l3.500-8H22l-3.500 8z"/></symbol>
+  <symbol id="shell" viewBox="0 0 24 24"><path d="M4 6l6 6-6 6M12.500 19H20"/></symbol>
+  <symbol id="log" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.500"/><path d="M12 2.500v6M12 15.500v6"/></symbol>
+  <symbol id="chev" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></symbol>
+  <symbol id="commit" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.500"/><path d="M2 12h6.500M15.500 12H22"/></symbol>
 </svg>
 <a class="skip" href="#readme">Skip to content</a>
 
 <div class="titlebar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>syed-lukman / portfolio</span></div>
 
 <div class="window">
-  <nav class="explorer" aria-label="File explorer">
-    <p>SYED-LUKMAN</p>
-    <ul>
-      <li><a href="#readme">README.md</a></li>
-      <li><a href="#experience">experience.log</a></li>
-      <li><a href="#stack">stack.json</a></li>
-      <li><a href="#projects">projects/</a>
+  <div class="activity">
+    <button type="button" id="toggle" aria-expanded="true" aria-controls="explorer" aria-label="Explorer" title="Explorer"><svg class="i " aria-hidden="true"><use href="#files"/></svg></button>
+    <a href="https://github.com/Syedlukhman" aria-label="GitHub profile" title="GitHub profile"><svg class="i " aria-hidden="true"><use href="#branch"/></svg></a>
+    <a href="#stack" aria-label="Tech stack" title="Tech stack"><svg class="i " aria-hidden="true"><use href="#ext"/></svg></a>
+    <a href="#contact" aria-label="Contact" title="Contact"><svg class="i " aria-hidden="true"><use href="#user"/></svg></a>
+  </div>
+
+  <nav class="explorer" id="explorer" aria-label="File explorer">
+    <p>EXPLORER</p>
+    <div class="tree">
+      <details open>
+        <summary><svg class="i chev" aria-hidden="true"><use href="#chev"/></svg>SYED-LUKMAN</summary>
         <ul>
-          <li><a href="#rag-agent">rag-agent</a></li>
-          <li><a href="#testsuite-pro">testsuite-pro</a></li>
-          <li><a href="#aws-cost">aws-cost</a></li>
-          <li><a href="#diabetes-mlops">diabetes-mlops</a></li>
+          <li><a href="#readme"><svg class="i blue" aria-hidden="true"><use href="#doc"/></svg><span>README.md</span></a></li>
+          <li><a href="#experience"><svg class="i blue" aria-hidden="true"><use href="#log"/></svg><span>experience.log</span></a></li>
+          <li><a href="#stack"><svg class="i blue" aria-hidden="true"><use href="#json"/></svg><span>stack.json</span></a></li>
+          <li><details open>
+            <summary id="projects-folder"><svg class="i chev" aria-hidden="true"><use href="#chev"/></svg><svg class="i blue" aria-hidden="true"><use href="#folder"/></svg>projects</summary>
+            <ul>
+              <li><a href="#rag-agent"><svg class="i red" aria-hidden="true"><use href="#branch"/></svg><span>rag-agent</span></a></li>
+              <li><a href="#testsuite-pro"><svg class="i red" aria-hidden="true"><use href="#branch"/></svg><span>testsuite-pro</span></a></li>
+              <li><a href="#aws-cost"><svg class="i red" aria-hidden="true"><use href="#branch"/></svg><span>aws-cost</span></a></li>
+              <li><a href="#diabetes-mlops"><svg class="i red" aria-hidden="true"><use href="#branch"/></svg><span>diabetes-mlops</span></a></li>
+            </ul>
+          </details></li>
+          <li><a href="#education"><svg class="i blue" aria-hidden="true"><use href="#doc"/></svg><span>education.md</span></a></li>
+          <li><a href="#contact"><svg class="i red" aria-hidden="true"><use href="#shell"/></svg><span>contact.sh</span></a></li>
         </ul>
-      </li>
-      <li><a href="#education">education.md</a></li>
-      <li><a href="#contact">contact.sh</a></li>
-    </ul>
+      </details>
+    </div>
+    <details class="timeline" open>
+      <summary><svg class="i chev" aria-hidden="true"><use href="#chev"/></svg>TIMELINE</summary>
+      <ul>
+        <li><a href="#aampere"><svg class="i blue" aria-hidden="true"><use href="#commit"/></svg><span>Aampere</span><time>now</time></a></li>
+        <li><a href="#huemn"><svg class="i " aria-hidden="true"><use href="#commit"/></svg><span>Huemn.com</span><time>2022–23</time></a></li>
+        <li><a href="#exuber"><svg class="i " aria-hidden="true"><use href="#commit"/></svg><span>Exuber Solutions</span><time>2021–22</time></a></li>
+      </ul>
+    </details>
   </nav>
 
   <div>
     <nav class="tabs" aria-label="Sections">
-      <a href="#readme">README.md</a>
-      <a href="#experience">experience.log</a>
-      <a href="#stack">stack.json</a>
-      <a href="#projects">projects/</a>
-      <a href="#education">education.md</a>
-      <a href="#contact">contact.sh</a>
+      <a href="#readme"><svg class="i blue" aria-hidden="true"><use href="#doc"/></svg>README.md</a>
+      <a href="#experience"><svg class="i blue" aria-hidden="true"><use href="#log"/></svg>experience.log</a>
+      <a href="#stack"><svg class="i blue" aria-hidden="true"><use href="#json"/></svg>stack.json</a>
+      <a href="#projects"><svg class="i blue" aria-hidden="true"><use href="#folder"/></svg>projects/</a>
+      <a href="#education"><svg class="i blue" aria-hidden="true"><use href="#doc"/></svg>education.md</a>
+      <a href="#contact"><svg class="i red" aria-hidden="true"><use href="#shell"/></svg>contact.sh</a>
     </nav>
 
     <main>
@@ -234,7 +289,7 @@ pre .k{color:var(--red)} pre .f{color:var(--purple)} pre .s{color:var(--string)}
         <div class="file"><h2>experience.log</h2><span class="mono muted">git log --graph</span></div>
         <ol class="log">
           <li>
-            <h3>Full Stack Engineering Intern, Aampere <span class="ref">HEAD</span></h3>
+            <h3 id="aampere">Full Stack Engineering Intern, Aampere <span class="ref">HEAD</span></h3>
             <p class="mono muted">Oct 2026 – Present · Munich, Germany</p>
             <ul>
               <li>Built an AI agent that reads Notion tickets, pulls context from PostHog, reproduces the error and opens a merge request for small fixes. For bigger issues it adds its findings to the ticket.</li>
@@ -245,7 +300,7 @@ pre .k{color:var(--red)} pre .f{color:var(--purple)} pre .s{color:var(--string)}
             </ul>
           </li>
           <li>
-            <h3>Backend Engineer, Huemn.com</h3>
+            <h3 id="huemn">Backend Engineer, Huemn.com</h3>
             <p class="mono muted">Sep 2022 – Aug 2023 · Hyderabad, India</p>
             <ul>
               <li>Led architecture and development of vendors.huemn.com and hustle.huemn.com, which increased sales by 12%.</li>
@@ -255,7 +310,7 @@ pre .k{color:var(--red)} pre .f{color:var(--purple)} pre .s{color:var(--string)}
             </ul>
           </li>
           <li>
-            <h3>Front End Developer, Exuber Solutions</h3>
+            <h3 id="exuber">Front End Developer, Exuber Solutions</h3>
             <p class="mono muted">Jul 2021 – Aug 2022 · Bangalore, India</p>
             <ul>
               <li>Built client-facing web modules in TypeScript and Angular on top of REST endpoints.</li>
@@ -432,28 +487,41 @@ volume = ec2.<span class="f">describe_volumes</span>(
   </div>
 </div>
 
-<footer class="status"><span>main</span><span>TypeScript &nbsp; Python &nbsp; AWS &nbsp; UTF-8</span></footer>
+<footer class="status"><span style="display:flex;align-items:center;gap:6px"><svg class="i " aria-hidden="true"><use href="#branch"/></svg>main</span><span>TypeScript &nbsp; Python &nbsp; AWS &nbsp; UTF-8</span></footer>
 
 <script>
-// Highlight the open "file" in the tabs and explorer while scrolling.
-const links = [...document.querySelectorAll('.explorer a, .tabs a')];
+// Highlight the open file in the tabs and explorer while scrolling.
 const tabs = document.querySelector('.tabs');
+const links = [...document.querySelectorAll('.tree a, .tabs a')];
+const folder = document.getElementById('projects-folder');
+const targets = [...document.querySelectorAll('main section, main article')];
 let current;
 function spy(){
   const atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
-  const sections = [...document.querySelectorAll('main section')];
-  const id = (atEnd ? sections.at(-1) : sections.findLast(s => s.getBoundingClientRect().top < 160) || sections[0]).id;
-  if (id === current) return;
-  current = id;
+  const el = atEnd ? targets.at(-1) : targets.findLast(s => s.getBoundingClientRect().top < 160) || targets[0];
+  if (el === current) return;
+  current = el;
+  const section = el.closest('section').id;
   for (const a of links) {
-    const on = a.hash === '#' + id;
+    const isTab = a.parentNode === tabs;
+    const on = a.hash === '#' + (isTab ? section : el.id);
     a.classList.toggle('active', on);
     on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current');
-    if (on && a.parentNode === tabs) tabs.scrollLeft = a.offsetLeft - 40;
+    if (on && isTab) tabs.scrollLeft = a.offsetLeft - 40;
   }
+  mark();
 }
+// Like VS Code: the folder is highlighted when the active project is hidden inside it.
+function mark(){
+  const inside = current.closest('section').id === 'projects';
+  folder.classList.toggle('active', inside && (current.id === 'projects' || !folder.parentNode.open));
+}
+folder.parentNode.addEventListener('toggle', mark);
 addEventListener('scroll', spy, {passive:true});
 spy();
+
+const toggle = document.getElementById('toggle');
+toggle.onclick = () => toggle.setAttribute('aria-expanded', !document.querySelector('.window').classList.toggle('closed'));
 </script>
 </body>
 </html>

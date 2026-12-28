@@ -35,7 +35,7 @@ svg{fill:currentColor;flex:none}
 .dots i{width:12px;height:12px;border-radius:50%;background:#ff5f57}
 .dots i:nth-child(2){background:#febc2e}
 .dots i:nth-child(3){background:#28c840}
-.window{display:grid;grid-template-columns:52px 264px minmax(0,1fr)}
+.window{display:grid;grid-template-columns:52px 300px minmax(0,1fr)}
 .window.closed{grid-template-columns:52px minmax(0,1fr)}
 .window.closed .explorer{display:none}
 .i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -74,6 +74,7 @@ section+section{margin-top:88px}
 .file{display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:28px}
 .file h2{font:600 17px var(--mono)}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.card>header span{overflow-wrap:anywhere}
 .card>header{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:11px 20px;background:var(--raised);border-bottom:1px solid var(--line);font:13px var(--mono)}
 
 /* README */
@@ -116,11 +117,9 @@ section+section{margin-top:88px}
 
 /* stack.json */
 .json{padding:22px 24px;font:14px/1.9 var(--mono)}
-.json dl{padding-left:22px}
-.json dl div{padding-left:22px;text-indent:-22px}
-.json dt,.json dd{display:inline}
-.json dt{color:var(--blue)}
-.json dd{color:var(--string)}
+.json .row{display:block;padding-left:44px;text-indent:-22px}
+.json .key{color:var(--blue)}
+.json .s{color:var(--string)}
 
 /* projects */
 .projects{display:grid;gap:28px}
@@ -154,7 +153,7 @@ pre .k{color:var(--red)} pre .f{color:var(--purple)} pre .s{color:var(--string)}
 .status{position:fixed;inset:auto 0 0;z-index:10;height:var(--status);display:flex;justify-content:space-between;align-items:center;gap:16px;padding:0 14px;background:var(--green-solid);color:#fff;font:12px var(--mono);white-space:nowrap;overflow:hidden}
 
 @media (max-width:1100px){.hero{grid-template-columns:200px minmax(0,1fr);gap:28px}.numbers{grid-template-columns:1fr 1fr}}
-@media (max-width:900px){
+@media (max-width:1000px){
   .window,.window.closed{grid-template-columns:minmax(0,1fr)}
   .activity,.explorer{display:none}
   .repo{grid-template-columns:minmax(0,1fr)}
@@ -212,10 +211,11 @@ pre .k{color:var(--red)} pre .f{color:var(--purple)} pre .s{color:var(--string)}
           <li><details open>
             <summary id="projects-folder"><svg class="i chev" aria-hidden="true"><use href="#chev"/></svg><svg class="i blue" aria-hidden="true"><use href="#folder"/></svg>projects</summary>
             <ul>
-              <li><a href="#rag-agent"><svg class="i red" aria-hidden="true"><use href="#branch"/></svg><span>rag-agent</span></a></li>
-              <li><a href="#testsuite-pro"><svg class="i red" aria-hidden="true"><use href="#branch"/></svg><span>testsuite-pro</span></a></li>
-              <li><a href="#aws-cost"><svg class="i red" aria-hidden="true"><use href="#branch"/></svg><span>aws-cost</span></a></li>
-              <li><a href="#diabetes-mlops"><svg class="i red" aria-hidden="true"><use href="#branch"/></svg><span>diabetes-mlops</span></a></li>
+              <li><a href="#ai-ticket-agent"><svg class="i red" aria-hidden="true"><use href="#branch"/></svg><span>ai-ticket-agent</span></a></li>
+              <li><a href="#rag-retrieval-augmented-generation-rag-langgraph" title="Rag-Retrieval-Augmented-Generation-RAG-LangGraph"><svg class="i red" aria-hidden="true"><use href="#branch"/></svg><span>Rag-Retrieval-Augmented-Generation-RAG-LangGraph</span></a></li>
+              <li><a href="#test-management-api" title="Test-management-API"><svg class="i red" aria-hidden="true"><use href="#branch"/></svg><span>Test-management-API</span></a></li>
+              <li><a href="#aws-lambda-cost-optimization" title="AWS-Lambda-Cost-Optimization"><svg class="i red" aria-hidden="true"><use href="#branch"/></svg><span>AWS-Lambda-Cost-Optimization</span></a></li>
+              <li><a href="#mlops-diabetes-predicting-model" title="MLops-diabetes-predicting-model"><svg class="i red" aria-hidden="true"><use href="#branch"/></svg><span>MLops-diabetes-predicting-model</span></a></li>
             </ul>
           </details></li>
           <li><a href="#education"><svg class="i blue" aria-hidden="true"><use href="#doc"/></svg><span>education.md</span></a></li>
@@ -226,9 +226,9 @@ pre .k{color:var(--red)} pre .f{color:var(--purple)} pre .s{color:var(--string)}
     <details class="timeline" open>
       <summary><svg class="i chev" aria-hidden="true"><use href="#chev"/></svg>TIMELINE</summary>
       <ul>
-        <li><a href="#aampere"><svg class="i blue" aria-hidden="true"><use href="#commit"/></svg><span>Aampere</span><time>now</time></a></li>
-        <li><a href="#huemn"><svg class="i " aria-hidden="true"><use href="#commit"/></svg><span>Huemn.com</span><time>2022–23</time></a></li>
-        <li><a href="#exuber"><svg class="i " aria-hidden="true"><use href="#commit"/></svg><span>Exuber Solutions</span><time>2021–22</time></a></li>
+        <li><a href="#aampere"><svg class="i blue" aria-hidden="true"><use href="#commit"/></svg><span>Aampere</span><time>Oct 2026–now</time></a></li>
+        <li><a href="#huemn"><svg class="i " aria-hidden="true"><use href="#commit"/></svg><span>Huemn.com</span><time>Sep 2022–Aug 2023</time></a></li>
+        <li><a href="#exuber"><svg class="i " aria-hidden="true"><use href="#commit"/></svg><span>Exuber Solutions</span><time>Jul 2021–Aug 2022</time></a></li>
       </ul>
     </details>
   </nav>
@@ -323,26 +323,46 @@ pre .k{color:var(--red)} pre .f{color:var(--purple)} pre .s{color:var(--string)}
 
       <section id="stack">
         <div class="file"><h2>stack.json</h2><span class="mono muted">JSON</span></div>
-        <div class="card json">
-          <span aria-hidden="true">{</span>
-          <dl>
-            <div><dt>"backend"</dt>: <dd>TypeScript, Node.js, NestJS, Python, FastAPI, Java, Spring MVC, REST, GraphQL</dd></div>
-            <div><dt>"messaging"</dt>: <dd>BullMQ, AWS SQS, webhooks</dd></div>
-            <div><dt>"databases"</dt>: <dd>PostgreSQL, MySQL, MongoDB, Redis, MikroORM</dd></div>
-            <div><dt>"cloud"</dt>: <dd>AWS (Lambda, S3, EC2, IAM), Docker, GitHub Actions, Linux</dd></div>
-            <div><dt>"frontend"</dt>: <dd>React, Next.js, Angular, JavaScript</dd></div>
-            <div><dt>"ai"</dt>: <dd>LangGraph, LangChain, FAISS, Claude Code, Cursor, Copilot</dd></div>
-          </dl>
-          <span aria-hidden="true">}</span>
+        <div class="card json" id="stack-json">
+          {
+          <span class="row"><span class="key">"languages"</span>: [<span class="s">"TypeScript"</span>, <span class="s">"JavaScript"</span>, <span class="s">"Python"</span>, <span class="s">"Java"</span>, <span class="s">"SQL"</span>],</span>
+          <span class="row"><span class="key">"backend"</span>: [<span class="s">"Node.js"</span>, <span class="s">"NestJS"</span>, <span class="s">"Express"</span>, <span class="s">"FastAPI"</span>, <span class="s">"Spring MVC"</span>, <span class="s">"REST"</span>, <span class="s">"GraphQL"</span>],</span>
+          <span class="row"><span class="key">"messaging"</span>: [<span class="s">"BullMQ"</span>, <span class="s">"AWS SQS"</span>, <span class="s">"webhooks"</span>],</span>
+          <span class="row"><span class="key">"databases"</span>: [<span class="s">"PostgreSQL"</span>, <span class="s">"MySQL"</span>, <span class="s">"MongoDB"</span>, <span class="s">"Redis"</span>, <span class="s">"MikroORM"</span>],</span>
+          <span class="row"><span class="key">"cloud"</span>: [<span class="s">"AWS Lambda"</span>, <span class="s">"S3"</span>, <span class="s">"EC2"</span>, <span class="s">"IAM"</span>, <span class="s">"Docker"</span>, <span class="s">"GitHub Actions"</span>, <span class="s">"Linux"</span>],</span>
+          <span class="row"><span class="key">"frontend"</span>: [<span class="s">"React"</span>, <span class="s">"Next.js"</span>, <span class="s">"Angular"</span>],</span>
+          <span class="row"><span class="key">"ai"</span>: [<span class="s">"LangGraph"</span>, <span class="s">"LangChain"</span>, <span class="s">"FAISS"</span>, <span class="s">"Claude Code"</span>, <span class="s">"Cursor"</span>, <span class="s">"Copilot"</span>]</span>
+          }
         </div>
       </section>
 
       <section id="projects">
-        <div class="file"><h2>projects/</h2><span class="mono muted">4 public repositories</span></div>
+        <div class="file"><h2>projects/</h2><span class="mono muted">1 at work, 4 public repositories</span></div>
         <div class="projects">
 
-          <article class="card" id="rag-agent">
-            <header><span>Syedlukhman / <b>rag-langgraph</b></span><span class="muted">Python</span></header>
+          <article class="card" id="ai-ticket-agent">
+            <header><span>Aampere / <b>ai-ticket-agent</b></span><span class="muted">Internal, no public code</span></header>
+            <div class="repo">
+              <div>
+                <h3>AI Ticket Agent</h3>
+                <ul class="tags"><li>AI agent</li><li>Notion</li><li>PostHog</li></ul>
+                <p class="desc">An agent I built at Aampere that takes a bug ticket from report to fix. Small bugs come back as a merge request, bigger ones as a ticket with the investigation already done.</p>
+                <ul class="checks">
+                  <li>Reads the ticket in Notion</li>
+                  <li>Pulls the context from PostHog</li>
+                  <li>Reproduces the exact error before acting</li>
+                </ul>
+              </div>
+              <div class="visual">
+                <ol class="flow" aria-label="How it works"><li><span>Notion ticket</span></li><li><span>PostHog context</span></li><li><span>Reproduce error</span></li></ol>
+                <ol class="flow" aria-label="For a small fix"><li><span>Small fix</span></li><li><span>Opens a merge request</span></li></ol>
+                <ol class="flow" aria-label="For a bigger issue"><li><span>Bigger issue</span></li><li><span>Adds findings to the ticket</span></li><li><span>Developer</span></li></ol>
+              </div>
+            </div>
+          </article>
+
+          <article class="card" id="rag-retrieval-augmented-generation-rag-langgraph">
+            <header><span>Syedlukhman / <b>Rag-Retrieval-Augmented-Generation-RAG-LangGraph</b></span><span class="muted">Python</span></header>
             <div class="repo">
               <div>
                 <h3>RAG Agent with LangGraph</h3>
@@ -367,19 +387,19 @@ pre .k{color:var(--red)} pre .f{color:var(--purple)} pre .s{color:var(--string)}
             </div>
           </article>
 
-          <article class="card" id="testsuite-pro">
+          <article class="card" id="test-management-api">
             <header><span>Syedlukhman / <b>Test-management-API</b></span><span class="muted">JavaScript</span></header>
             <div class="repo">
               <div>
-                <h3>TestSuite Pro</h3>
+                <h3>Test Management API</h3>
                 <ul class="tags"><li>React</li><li>Node.js</li><li>Express</li><li>MongoDB</li><li>JWT</li><li>Docker</li></ul>
-                <p class="desc">A language testing platform. Admins create and assign tests, learners take them at levels A1 to B2 and follow their progress.</p>
+                <p class="desc">TestSuite Pro, a language testing platform. Admins create and assign tests, learners take them at levels A1 to B2 and follow their progress.</p>
                 <ul class="checks">
                   <li>JWT login with admin and user roles</li>
                   <li>Request validation with Joi</li>
                   <li>Dashboards for scores and test history</li>
                 </ul>
-                <a class="btn" href="https://github.com/Syedlukhman/Test-management-API" aria-label="TestSuite Pro on GitHub"><svg width="16" height="16" aria-hidden="true"><use href="#gh"/></svg>View on GitHub</a>
+                <a class="btn" href="https://github.com/Syedlukhman/Test-management-API" aria-label="Test Management API on GitHub"><svg width="16" height="16" aria-hidden="true"><use href="#gh"/></svg>View on GitHub</a>
               </div>
               <div class="visual">
                 <ol class="flow" aria-label="How it works"><li><span>React</span></li><li><span>Express API</span></li><li><span>JWT + Joi</span></li><li><span>MongoDB</span></li></ol>
@@ -394,11 +414,11 @@ router.<span class="f">post</span>(
             </div>
           </article>
 
-          <article class="card" id="aws-cost">
+          <article class="card" id="aws-lambda-cost-optimization">
             <header><span>Syedlukhman / <b>AWS-Lambda-Cost-Optimization</b></span><span class="muted">Python</span></header>
             <div class="repo">
               <div>
-                <h3>AWS Stale Resource Detection</h3>
+                <h3>AWS Lambda Cost Optimization</h3>
                 <ul class="tags"><li>AWS Lambda</li><li>Boto3</li><li>EC2</li><li>EBS</li></ul>
                 <p class="desc">A Lambda function that finds EBS snapshots nobody uses any more and deletes them, so they stop adding to the storage bill.</p>
                 <ul class="checks">
@@ -406,7 +426,7 @@ router.<span class="f">post</span>(
                   <li>Handles volumes that were already deleted</li>
                   <li>Logs every deletion with its reason</li>
                 </ul>
-                <a class="btn" href="https://github.com/Syedlukhman/AWS-Lambda-Cost-Optimization" aria-label="AWS Stale Resource Detection on GitHub"><svg width="16" height="16" aria-hidden="true"><use href="#gh"/></svg>View on GitHub</a>
+                <a class="btn" href="https://github.com/Syedlukhman/AWS-Lambda-Cost-Optimization" aria-label="AWS Lambda Cost Optimization on GitHub"><svg width="16" height="16" aria-hidden="true"><use href="#gh"/></svg>View on GitHub</a>
               </div>
               <div class="visual">
                 <ol class="flow" aria-label="How it works"><li><span>Lambda</span></li><li><span>List snapshots</span></li><li><span>Check volume</span></li><li><span>Delete stale</span></li></ol>
@@ -420,11 +440,11 @@ volume = ec2.<span class="f">describe_volumes</span>(
             </div>
           </article>
 
-          <article class="card" id="diabetes-mlops">
+          <article class="card" id="mlops-diabetes-predicting-model">
             <header><span>Syedlukhman / <b>MLops-diabetes-predicting-model</b></span><span class="muted">Python</span></header>
             <div class="repo">
               <div>
-                <h3>Diabetes Prediction API</h3>
+                <h3>MLOps Diabetes Prediction Model</h3>
                 <ul class="tags"><li>scikit-learn</li><li>FastAPI</li><li>Pydantic</li><li>Docker</li></ul>
                 <p class="desc">A machine learning model taken from training to a running service: a random forest trained on the Pima Indians dataset, served over HTTP.</p>
                 <ul class="checks">
@@ -432,7 +452,7 @@ volume = ec2.<span class="f">describe_volumes</span>(
                   <li>Typed request validation with Pydantic</li>
                   <li>Published as a Docker image</li>
                 </ul>
-                <a class="btn" href="https://github.com/Syedlukhman/MLops-diabetes-predicting-model" aria-label="Diabetes Prediction API on GitHub"><svg width="16" height="16" aria-hidden="true"><use href="#gh"/></svg>View on GitHub</a>
+                <a class="btn" href="https://github.com/Syedlukhman/MLops-diabetes-predicting-model" aria-label="MLOps Diabetes Prediction Model on GitHub"><svg width="16" height="16" aria-hidden="true"><use href="#gh"/></svg>View on GitHub</a>
               </div>
               <div class="visual">
                 <ol class="flow" aria-label="How it works"><li><span>Dataset</span></li><li><span>Random forest</span></li><li><span>FastAPI</span></li><li><span>Docker</span></li></ol>
